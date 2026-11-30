@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <defs>
+    <linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A2315" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#4A2315" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <linearGradient id="meat" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#F2A99B"/>
+      <stop offset="55%" stop-color="#E8877A"/>
+      <stop offset="100%" stop-color="#D67568"/>
+    </linearGradient>
+
+    <linearGradient id="fat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF8F0"/>
+      <stop offset="100%" stop-color="#F5E6D3"/>
+    </linearGradient>
+
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5E6D3"/>
+      <stop offset="100%" stop-color="#D9B49A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Costilla -->
+  <g>
+
+    <!-- Sombra y tarjeta -->
+    <rect x="-3" y="6" width="366" height="364"
+          rx="19" fill="url(#shadow)"/>
+    <rect width="360" height="360"
+          rx="16" fill="#6B3A2A"/>
+
+    <!-- Borde interior -->
+    <rect x="20" y="20" width="320" height="320"
+          rx="10" fill="none"
+          stroke="#C97B63" stroke-width="1.5"
+          stroke-dasharray="6 4" opacity="0.6"/>
+
+    <ellipse cx="180" cy="243" rx="115" ry="12"
+             fill="#4A2315" opacity="0.30"/>
+
+    <!-- Tres huesos paralelos -->
+    <g fill="url(#fat)"
+       stroke="#D9B49A" stroke-width="2.5"
+       stroke-linejoin="round">
+
+      <path d="M99 154
+               C98 132 96 108 91 88
+               C88 75 91 62 103 60
+               C116 58 122 70 122 82
+               C123 107 131 133 139 155
+               L124 180 Z"/>
+
+      <path d="M160 148
+               C158 123 154 99 150 79
+               C147 66 151 53 163 52
+               C176 51 182 63 181 76
+               C182 101 191 128 198 151
+               L184 176 Z"/>
+
+      <path d="M220 155
+               C218 132 215 111 210 91
+               C207 78 212 65 224 64
+               C237 63 243 75 242 88
+               C244 113 251 138 258 160
+               L244 184 Z"/>
+    </g>
+
+    <!-- Luces sobre los huesos -->
+    <g fill="none" stroke="#FFF8F0"
+       stroke-width="5" stroke-linecap="round">
+      <path d="M103 76 C104 98 110 120 115 135"/>
+      <path d="M163 68 C164 90 170 112 175 130"/>
+      <path d="M224 80 C225 101 231 124 236 140"/>
+    </g>
+
+    <!-- Base exterior de carne -->
+    <path d="M75 150
+             C95 137 116 143 139 139
+             C161 132 185 136 205 142
+             C231 146 250 140 269 155
+             C289 173 287 201 269 219
+             C250 238 219 237 194 232
+             C170 239 144 234 124 231
+             C100 235 79 223 70 205
+             C60 186 61 166 75 150 Z"
+          fill="url(#meat)"
+          stroke="#D67568" stroke-width="2.5"/>
+
+    <!-- Tres secciones musculares -->
+    <path d="M84 161
+             C99 151 123 153 137 163
+             C149 175 145 201 132 214
+             C113 225 91 216 81 199
+             C74 185 75 171 84 161 Z"
+          fill="#F2A99B"/>
+
+    <path d="M151 157
+             C167 148 188 152 201 164
+             C213 178 207 202 194 216
+             C179 226 158 218 149 204
+             C140 189 140 169 151 157 Z"
+          fill="#F2A99B"/>
+
+    <path d="M216 163
+             C231 154 253 158 266 172
+             C278 186 269 207 254 217
+             C239 225 218 216 211 201
+             C204 187 205 174 216 163 Z"
+          fill="#F2A99B"/>
+
+    <!-- Separación de grasa -->
+    <g fill="none" stroke="#F5E6D3"
+       stroke-linecap="round">
+      <path d="M139 153 C149 177 137 196 143 221"
+            stroke-width="6"/>
+      <path d="M203 155 C215 177 202 198 207 222"
+            stroke-width="6"/>
+      <path d="M87 192 C112 183 120 200 131 203"
+            stroke-width="3"/>
+      <path d="M157 180 C172 189 183 180 195 189"
+            stroke-width="3"/>
+      <path d="M221 190 C237 180 249 195 260 198"
+            stroke-width="3"/>
+    </g>
+
+    <!-- Franja inferior -->
+    <path d="M0 282 H360 V344
+             Q360 360 344 360
+             H16 Q0 360 0 344 Z"
+          fill="#FFF8F0"/>
+
+    <rect y="282" width="360" height="3"
+          fill="#C97B63" opacity="0.65"/>
+
+    <text x="180" y="333"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="34" font-weight="bold"
+          fill="#4A2315">Costilla</text>
+  </g>
+</svg>

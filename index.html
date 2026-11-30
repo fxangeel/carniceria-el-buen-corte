@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carnicería El Buen Corte</title>
+  <meta name="description" content="Carnicería El Buen Corte: cortes de res, cerdo, pollo y embutidos. Haz tu pedido por WhatsApp.">
+  <meta name="theme-color" content="#5a2a1c">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Decide antes de pintar si se muestra la animación de entrada (una vez por sesión). -->
+  <script>
+    (function () {
+      document.documentElement.classList.remove("no-js");
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var vista = false;
+      try { vista = sessionStorage.getItem("introVista") === "1"; } catch (e) {}
+      if (!reduce && !vista) document.documentElement.classList.add("con-intro");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== Animación de entrada ===== -->
+  <div class="intro" id="intro">
+    <svg class="intro__escena" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="mitad-izq"><polygon points="0,0 174,0 126,300 0,300"/></clipPath>
+        <clipPath id="mitad-der"><polygon points="174,0 300,0 300,300 126,300"/></clipPath>
+        <g id="filete">
+          <path d="M62 140C64 96 112 76 156 80c48 4 86 32 84 74-2 44-42 70-90 70-52 0-90-36-88-84Z" fill="#f1d9c0"/>
+          <path d="M74 142c2-36 42-52 80-50 40 2 72 26 70 60-2 36-36 58-76 58-42 0-76-30-74-68Z" fill="#a8262a"/>
+          <path d="M96 128c16-8 30 4 44-2s22-18 38-10M92 168c14 6 26-6 40 2s28 10 44 0M150 110c4 18-6 30 2 46s4 30-4 44" fill="none" stroke="#f1d9c0" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <ellipse cx="190" cy="150" rx="16" ry="14" fill="#f6ead8"/>
+          <ellipse cx="190" cy="150" rx="7" ry="6" fill="#d9b58f"/>
+        </g>
+      </defs>
+      <ellipse class="intro__sombra" cx="150" cy="238" rx="96" ry="12" fill="#000" opacity=".25"/>
+      <g class="intro__filete">
+        <g class="intro__mitad intro__mitad--izq" clip-path="url(#mitad-izq)"><use href="#filete"/></g>
+        <g class="intro__mitad intro__mitad--der" clip-path="url(#mitad-der)"><use href="#filete"/></g>
+      </g>
+      <line class="intro__corte" x1="165" y1="55" x2="135" y2="245" stroke="#fff7e8" stroke-width="4" stroke-linecap="round"/>
+      <g class="intro__cuchillo">
+        <!-- Cuchilla de carnicero apuntando hacia abajo; la punta de corte está en (0,0). -->
+        <g transform="rotate(9)">
+          <path d="M0 0V-96a4 4 0 0 1 4-4h46a4 4 0 0 1 4 4v80c0 9-7 16-16 16Z" fill="#cfd6dc"/>
+          <path d="M0 0V-100h7V-2Z" fill="#f4f7f9"/>
+          <path d="M46-100h4a4 4 0 0 1 4 4v80l-8 0Z" fill="#9aa5ae"/>
+          <circle cx="36" cy="-86" r="5" fill="#3a2016"/>
+          <rect x="12" y="-108" width="32" height="10" rx="3" fill="#8b949b"/>
+          <rect x="16" y="-170" width="24" height="64" rx="8" fill="#5a2a1c"/>
+          <circle cx="28" cy="-154" r="3" fill="#e0b26a"/>
+          <circle cx="28" cy="-124" r="3" fill="#e0b26a"/>
+        </g>
+      </g>
+    </svg>
+    <p class="intro__nombre" data-config="nombre" aria-hidden="true">Carnicería El Buen Corte</p>
+    <button type="button" class="intro__saltar" id="intro-saltar">Saltar animación</button>
+  </div>
+
+  <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
+
+  <!-- ===== Encabezado y navegación ===== -->
+  <header class="cabecera">
+    <div class="cabecera__barra">
+      <!-- LOGO: reemplaza este texto por <img src="img/logo.png" alt="Carnicería El Buen Corte"> -->
+      <a href="#inicio" class="logo" aria-label="Ir al inicio">
+        <span class="logo__marca">El Buen Corte</span>
+      </a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span class="menu-btn__linea"></span>
+      </button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#cartas">Cortes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#mapa">Ubicación</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===== 1. Inicio ===== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero__contenido">
+        <h1 id="hero-titulo" data-config="nombre">Carnicería El Buen Corte</h1>
+        <p class="hero__frase" data-config="eslogan">Cortes frescos y de confianza, como en casa.</p>
+        <div class="hero__acciones">
+          <a class="btn btn--primario" href="#cartas">Ver cortes</a>
+          <a class="btn btn--whatsapp js-whatsapp" href="#contacto" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. Cartas ===== -->
+    <section class="seccion" id="cartas" aria-labelledby="cartas-titulo">
+      <div class="contenedor">
+        <h2 id="cartas-titulo" class="seccion__titulo">Nuestros cortes</h2>
+        <p class="seccion__intro">Elige tu categoría y pídenos el corte que quieras por WhatsApp.</p>
+
+        <div class="pestanas" role="tablist" aria-label="Categorías de cortes">
+          <button type="button" role="tab" id="tab-res" aria-controls="panel-res" aria-selected="true">Res</button>
+          <button type="button" role="tab" id="tab-cerdo" aria-controls="panel-cerdo" aria-selected="false" tabindex="-1">Cerdo</button>
+          <button type="button" role="tab" id="tab-pollo" aria-controls="panel-pollo" aria-selected="false" tabindex="-1">Pollo</button>
+          <button type="button" role="tab" id="tab-embutidos" aria-controls="panel-embutidos" aria-selected="false" tabindex="-1">Embutidos</button>
+        </div>
+
+        <!--
+          Para cambiar una foto: reemplaza el archivo en img/<categoría>/ y actualiza "src".
+          Para añadir un corte: copia un bloque <li class="carta">…</li>.
+        -->
+        <div class="panel" role="tabpanel" id="panel-res" aria-labelledby="tab-res" tabindex="0">
+          <ul class="cartas">
+            <li class="carta"><img src="img/res/lomito.svg" alt="Lomito de res" width="360" height="360" loading="lazy"><h3>Lomito</h3></li>
+            <li class="carta"><img src="img/res/solomo-de-cuerito.svg" alt="Solomo de cuerito" width="360" height="360" loading="lazy"><h3>Solomo de cuerito</h3></li>
+            <li class="carta"><img src="img/res/punta-trasera.svg" alt="Punta trasera de res" width="360" height="360" loading="lazy"><h3>Punta trasera</h3></li>
+            <li class="carta"><img src="img/res/costilla.svg" alt="Costilla de res" width="360" height="360" loading="lazy"><h3>Costilla</h3></li>
+            <li class="carta"><img src="img/res/bistec.svg" alt="Bistec de res" width="360" height="360" loading="lazy"><h3>Bistec</h3></li>
+            <li class="carta"><img src="img/res/carne-molida.svg" alt="Carne molida de res" width="360" height="360" loading="lazy"><h3>Carne molida</h3></li>
+            <li class="carta"><img src="img/res/chocozuela.svg" alt="Chocozuela de res" width="360" height="360" loading="lazy"><h3>Chocozuela</h3></li>
+            <li class="carta"><img src="img/res/falda.svg" alt="Falda de res" width="360" height="360" loading="lazy"><h3>Falda</h3></li>
+          </ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-cerdo" aria-labelledby="tab-cerdo" tabindex="0" hidden>
+          <ul class="cartas">
+            <li class="carta"><img src="img/cerdo/chuleta.svg" alt="Chuleta de cerdo" width="360" height="360" loading="lazy"><h3>Chuleta</h3></li>
+            <li class="carta"><img src="img/cerdo/pernil.svg" alt="Pernil de cerdo" width="360" height="360" loading="lazy"><h3>Pernil</h3></li>
+            <li class="carta"><img src="img/cerdo/costilla.svg" alt="Costilla de cerdo" width="360" height="360" loading="lazy"><h3>Costilla</h3></li>
+            <li class="carta"><img src="img/cerdo/lomo.svg" alt="Lomo de cerdo" width="360" height="360" loading="lazy"><h3>Lomo</h3></li>
+            <li class="carta"><img src="img/cerdo/tocineta.svg" alt="Tocineta de cerdo" width="360" height="360" loading="lazy"><h3>Tocineta</h3></li>
+            <li class="carta"><img src="img/cerdo/codillo.svg" alt="Codillo de cerdo" width="360" height="360" loading="lazy"><h3>Codillo</h3></li>
+          </ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-pollo" aria-labelledby="tab-pollo" tabindex="0" hidden>
+          <ul class="cartas">
+            <li class="carta"><img src="img/pollo/pollo-entero.svg" alt="Pollo entero" width="360" height="360" loading="lazy"><h3>Pollo entero</h3></li>
+            <li class="carta"><img src="img/pollo/pechuga.svg" alt="Pechuga de pollo" width="360" height="360" loading="lazy"><h3>Pechuga</h3></li>
+            <li class="carta"><img src="img/pollo/muslo.svg" alt="Muslo de pollo" width="360" height="360" loading="lazy"><h3>Muslo</h3></li>
+            <li class="carta"><img src="img/pollo/alas.svg" alt="Alas de pollo" width="360" height="360" loading="lazy"><h3>Alas</h3></li>
+            <li class="carta"><img src="img/pollo/milanesa.svg" alt="Milanesa de pollo" width="360" height="360" loading="lazy"><h3>Milanesa</h3></li>
+            <li class="carta"><img src="img/pollo/menudencia.svg" alt="Menudencia de pollo" width="360" height="360" loading="lazy"><h3>Menudencia</h3></li>
+          </ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-embutidos" aria-labelledby="tab-embutidos" tabindex="0" hidden>
+          <ul class="cartas">
+            <li class="carta"><img src="img/embutidos/chorizo.svg" alt="Chorizo" width="360" height="360" loading="lazy"><h3>Chorizo</h3></li>
+            <li class="carta"><img src="img/embutidos/jamon.svg" alt="Jamón" width="360" height="360" loading="lazy"><h3>Jamón</h3></li>
+            <li class="carta"><img src="img/embutidos/salchichon.svg" alt="Salchichón" width="360" height="360" loading="lazy"><h3>Salchichón</h3></li>
+            <li class="carta"><img src="img/embutidos/morcilla.svg" alt="Morcilla" width="360" height="360" loading="lazy"><h3>Morcilla</h3></li>
+            <li class="carta"><img src="img/embutidos/salchicha.svg" alt="Salchicha" width="360" height="360" loading="lazy"><h3>Salchicha</h3></li>
+            <li class="carta"><img src="img/embutidos/mortadela.svg" alt="Mortadela" width="360" height="360" loading="lazy"><h3>Mortadela</h3></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. Contacto ===== -->
+    <section class="seccion seccion--oscura" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contenedor">
+        <h2 id="contacto-titulo" class="seccion__titulo">Contacto</h2>
+        <div class="contacto">
+          <div class="contacto__bloque">
+            <h3>Dirección</h3>
+            <p data-config="direccion">[DIRECCIÓN]</p>
+          </div>
+          <div class="contacto__bloque">
+            <h3>Horario</h3>
+            <dl class="horario" id="horario"></dl>
+          </div>
+          <div class="contacto__bloque">
+            <h3>Teléfono</h3>
+            <p><a class="enlace-claro js-telefono" href="tel:+584120000000" data-config="telefonoVisible">+58 412-000-0000</a></p>
+          </div>
+        </div>
+        <a class="btn btn--whatsapp btn--grande js-whatsapp" href="#contacto" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- ===== 4. Mapa ===== -->
+    <section class="seccion" id="mapa" aria-labelledby="mapa-titulo">
+      <div class="contenedor">
+        <h2 id="mapa-titulo" class="seccion__titulo">Cómo llegar</h2>
+        <div class="mapa">
+          <iframe id="mapa-iframe" title="Mapa de ubicación de la carnicería" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <p class="mapa__enlace"><a id="mapa-enlace" href="https://www.google.com/maps" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; <span id="anio">2026</span> <span data-config="nombre">Carnicería El Buen Corte</span></p>
+  </footer>
+
+  <!-- ===== Botón flotante de WhatsApp ===== -->
+  <a class="whatsapp-flotante js-whatsapp" href="#contacto" target="_blank" rel="noopener" aria-label="Hacer un pedido por WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.8 2 6.8L3.2 29l6.8-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-2 0-3.9-.6-5.5-1.6l-.4-.2-4 1.2 1.2-3.9-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.4S21.9 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.9 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/>
+    </svg>
+  </a>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
