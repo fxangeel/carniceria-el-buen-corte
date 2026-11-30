@@ -347,12 +347,17 @@ a { color: var(--rojo-oscuro); }
   background: var(--crema-2);
 }
 
+/* El nombre ya aparece dentro de la imagen; el título queda solo para lectores de pantalla. */
 .carta h3 {
-  margin: 0;
-  padding: 10px 10px 12px;
-  font-size: 1.05rem;
-  color: var(--cafe);
-  text-align: center;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------- Contacto ---------- */
